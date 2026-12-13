@@ -22,13 +22,16 @@ The project must be ESM-aware for its config files: either `"type": "module"` in
 Install the config along with the tools you use. They are optional peer dependencies, so the project controls their versions:
 
 ```sh
-pnpm add -D @conf/config eslint typescript prettier
+pnpm add -D @conf/config eslint prettier \
+  @typescript/native@npm:typescript@^7.0.2 typescript@npm:@typescript/typescript6@^6.0.2
 
 # Optional
 pnpm add -D tailwindcss                  # with the Tailwind configs
 pnpm add -D oxlint oxlint-tsgolint       # oxlint, with type-aware rules
 pnpm add -D knip dependency-cruiser      # whole-project analysis
 ```
+
+TypeScript is installed twice, as the TypeScript team recommends for 7.0: `@typescript/native` is TypeScript 7 and provides the fast `tsc`, and `typescript` is an alias for 6.0, whose API typescript-eslint, knip and dependency-cruiser load. Never install plain `typescript`: it resolves to 7.0, and ESLint fails to start. Details: [typescript.md](typescript.md#typescript-7-and-6-side-by-side).
 
 ESLint and Prettier plugins (typescript-eslint, perfectionist, react-hooks, the Tailwind plugins and the rest) are regular dependencies of `@conf/config`. The project does not install them.
 
@@ -324,8 +327,14 @@ The package is not installed in a `node_modules` that the project can see, or Ty
 **`Cannot find name 'process'` or a missing `node:` module type**
 TypeScript 6 no longer loads every `@types` package by default. Add `"types": ["node"]` (with `@types/node` installed).
 
-**TypeScript version warning from typescript-eslint**
-typescript-eslint supports TypeScript below 6.1. Stay on `typescript@~6.0` until it supports 7.
+**`typescript-eslint does not support TS 7.0`**
+The name `typescript` resolves to TypeScript 7. Point it at 6.0 with `pnpm add -D typescript@npm:@typescript/typescript6@^6.0.2`, and install 7 as `@typescript/native` ([details](typescript.md#typescript-7-and-6-side-by-side)).
+
+**`unmet peer @typescript/native@"npm:typescript@>=7.1.0-beta …"`**
+Harmless. It belongs to typescript-eslint's experimental tsgo backend, which stays off unless you enable it.
+
+**`Option 'baseUrl' has been removed` (or `moduleResolution: node10`, `target: es5`)**
+TypeScript 7 dropped these. Write `paths` relative to the tsconfig, and use `bundler` or `nodenext` resolution.
 
 **oxlint ignores the config**
 oxlint looks for `oxlint.config.ts` and `.oxlintrc.json`. A file named `oxlint.config.js` is not picked up.

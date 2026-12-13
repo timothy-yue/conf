@@ -10,6 +10,37 @@ Three presets, each a `tsconfig.json` to `extends`. Setup is covered in [integra
 
 The presets contain compiler options only. `include`, `exclude`, `paths` and output directories resolve relative to the file that declares them, so they belong in each project.
 
+## TypeScript 7 and 6 side by side
+
+TypeScript 7 is the native compiler: a much faster `tsc`. TypeScript 7.0 has no programmatic API yet, though. typescript-eslint, knip and dependency-cruiser all `import "typescript"`, and they need 6.0's API. Following the [TypeScript team's recommendation](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0), install both, with the name `typescript` pointing at 6.0:
+
+```sh
+pnpm add -D @typescript/native@npm:typescript@^7.0.2 typescript@npm:@typescript/typescript6@^6.0.2
+```
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+```
+
+| What runs                                         | Which TypeScript                                    |
+| ------------------------------------------------- | --------------------------------------------------- |
+| `tsc` (the `typecheck` script)                    | 7.0, from `@typescript/native`                      |
+| `tsc6`                                            | 6.0, from `@typescript/typescript6`                 |
+| typescript-eslint, knip, dependency-cruiser       | 6.0, imported as `typescript`                       |
+| oxlint type-aware rules (`oxlint-tsgolint`)       | Its own built-in TypeScript 7 engine; needs neither |
+| `@conf/config`'s `typescript` peer (`>=5.9 <6.1`) | Met by the 6.0 alias                                |
+
+Don't install plain `typescript`. It now resolves to 7.0, which typescript-eslint refuses to load (`typescript-eslint does not support TS 7.0`), so ESLint fails to start. To stay on 6.0 only, pin it instead: `pnpm add -D typescript@~6.0`.
+
+pnpm may warn about an unmet optional peer, `@typescript/native` wanting `>=7.1.0-beta`, from `@typescript-eslint/typescript-estree`. It is safe to ignore. That peer is only used by typescript-eslint's experimental tsgo backend, which is off unless `parserOptions.projectService.EXPERIMENTAL_backend` is set to `"tsgo"` and needs TypeScript 7.1.
+
+The presets work unchanged on both versions, and the integration tests type-check the fixture with each. They avoid everything TypeScript 7 removed. Projects must avoid it too: no `baseUrl` (write `paths` relative to the tsconfig instead), no `moduleResolution: "node"`/`"node10"`/`"classic"`, no `target: "es5"`, and no `esModuleInterop: false`.
+
 ## The model
 
 The presets assume the modern split of responsibilities: **TypeScript checks types, something else produces JavaScript** (Vite, esbuild, swc, Next.js, or Node's own type stripping). That is why `noEmit` is on, and why the options below insist that every file can be transpiled alone, without type information.

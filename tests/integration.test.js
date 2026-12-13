@@ -377,14 +377,32 @@ describe("fixture: react-app", () => {
     });
   });
 
+  // The fixture installs TypeScript the way the TypeScript team recommends for
+  // 7.0: `@typescript/native` is 7.0 and provides `tsc`; `typescript` is an
+  // alias for `@typescript/typescript6`, which provides `tsc6` and the API that
+  // typescript-eslint, knip and dependency-cruiser load.
   describe("typescript", () => {
-    it("type-checks against the shared tsconfig with every strict option on", async () => {
-      // Resolved from the fixture, so this is the compiler a consumer would run.
-      const tsc = fromFixture.resolve("typescript/bin/tsc");
+    for (const { version, bin } of [
+      { version: 7, bin: "@typescript/native/bin/tsc" },
+      { version: 6, bin: "typescript/bin/tsc6" },
+    ]) {
+      it(`type-checks against the shared tsconfig with TypeScript ${version}`, async () => {
+        // From the fixture's node_modules: the compiler a consumer would run.
+        const tsc = path.join(reactApp, "node_modules", bin);
 
-      await assert.doesNotReject(
-        execFileAsync(process.execPath, [tsc, "--noEmit", "--pretty", "false"], { cwd: reactApp }),
-      );
+        await assert.doesNotReject(
+          execFileAsync(process.execPath, [tsc, "--noEmit", "--pretty", "false"], {
+            cwd: reactApp,
+          }),
+        );
+      });
+    }
+
+    it("gives tools the TypeScript 6 API under the name `typescript`", () => {
+      /** @type {{ version: string }} */
+      const ts = fromFixture("typescript");
+
+      assert.match(ts.version, /^6\./u);
     });
   });
 

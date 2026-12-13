@@ -110,6 +110,7 @@
     "@oxlint/migrate": "^1.97.0",
     "@types/estree": "^1.0.10",
     "@types/node": "^24.0.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.14.0",
     "knip": "^6.55.0",
@@ -117,6 +118,6 @@
     "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.10.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

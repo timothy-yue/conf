@@ -28,8 +28,11 @@ Every rule is an error; there are no warnings. Each decision, with examples, is 
 ## Quick start
 
 ```sh
-pnpm add -D @conf/config eslint typescript prettier
+pnpm add -D @conf/config eslint prettier \
+  @typescript/native@npm:typescript@^7.0.2 typescript@npm:@typescript/typescript6@^6.0.2
 ```
+
+`tsc` is TypeScript 7; the name `typescript` points at 6.0, which ESLint and the other tools still need. See [TypeScript 7 and 6 side by side](docs/typescript.md#typescript-7-and-6-side-by-side).
 
 ```js
 // eslint.config.js
@@ -57,16 +60,16 @@ Then, optionally: the `tailwind` layers, [oxlint](docs/oxlint.md) for speed, and
 
 ## Requirements
 
-| Tool               | Version      | Note                                                  |
-| ------------------ | ------------ | ----------------------------------------------------- |
-| Node               | `>=22.18`    | Type stripping, for `oxlint.config.ts`                |
-| ESLint             | `^10`        | Flat config only                                      |
-| TypeScript         | `>=5.9 <6.1` | TypeScript 7 waits on typescript-eslint supporting it |
-| Prettier           | `^3.6`       |                                                       |
-| oxlint             | `^1.97`      | Plus `oxlint-tsgolint` for type-aware rules           |
-| tailwindcss        | `^4.1.17`    | Only with the Tailwind configs                        |
-| knip               | `^6`         |                                                       |
-| dependency-cruiser | `^18`        |                                                       |
+| Tool               | Version      | Note                                                 |
+| ------------------ | ------------ | ---------------------------------------------------- |
+| Node               | `>=22.18`    | Type stripping, for `oxlint.config.ts`               |
+| ESLint             | `^10`        | Flat config only                                     |
+| TypeScript         | `>=5.9 <6.1` | As `typescript`; TypeScript 7 alongside it for `tsc` |
+| Prettier           | `^3.6`       |                                                      |
+| oxlint             | `^1.97`      | Plus `oxlint-tsgolint` for type-aware rules          |
+| tailwindcss        | `^4.1.17`    | Only with the Tailwind configs                       |
+| knip               | `^6`         |                                                      |
+| dependency-cruiser | `^18`        |                                                      |
 
 All tools are optional peers: install only the ones whose config you use. The ESLint and Prettier plugins the configs use are regular dependencies of this package, so projects never install them.
 
