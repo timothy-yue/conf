@@ -37,17 +37,20 @@ function isDirective(node) {
  */
 function expandToFullLine(text, [start, end]) {
   let lineStart = start;
+
   while (lineStart > 0 && (text[lineStart - 1] === " " || text[lineStart - 1] === "\t")) {
     lineStart -= 1;
   }
 
   let lineEnd = end;
+
   while (text[lineEnd] === " " || text[lineEnd] === "\t") {
     lineEnd += 1;
   }
 
   const startsLine = lineStart === 0 || text[lineStart - 1] === "\n";
   let newline = 0;
+
   if (text.startsWith("\r\n", lineEnd)) {
     newline = 2;
   } else if (text[lineEnd] === "\n") {
@@ -57,14 +60,18 @@ function expandToFullLine(text, [start, end]) {
   if (!startsLine) {
     return [start, end];
   }
+
   if (newline > 0) {
     return [lineStart, lineEnd + newline];
   }
+
   if (lineEnd === text.length && lineStart > 0) {
     // Last line of a file with no trailing newline: take the newline before it.
     const precedingNewline = text.endsWith("\r\n", lineStart) ? 2 : 1;
+
     return [lineStart - precedingNewline, lineEnd];
   }
+
   return [start, end];
 }
 
@@ -97,6 +104,7 @@ const rule = {
 
         const firstRange = first.range;
         const importRange = reactImport.range;
+
         if (!firstRange || !importRange) {
           return;
         }

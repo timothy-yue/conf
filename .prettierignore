@@ -2,3 +2,6 @@ pnpm-lock.yaml
 
 # Deliberately unformatted: input for the Prettier integration test.
 tests/fixtures/prettier/input.tsx
+
+# Deliberately unsorted Tailwind classes: input for the Tailwind lint rules.
+tests/fixtures/react-app/src/invalid/tailwind.tsx

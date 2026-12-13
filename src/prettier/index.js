@@ -17,7 +17,11 @@ const config = {
   trailingComma: "all",
   bracketSpacing: true,
   bracketSameLine: false,
+  objectWrap: "preserve",
   arrowParens: "always",
+  singleAttributePerLine: false,
+  experimentalTernaries: false,
+  experimentalOperatorPosition: "end",
   endOfLine: "lf",
   overrides: [
     {

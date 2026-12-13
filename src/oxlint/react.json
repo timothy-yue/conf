@@ -1,0 +1,41 @@
+{
+  "plugins": [],
+  "categories": { "correctness": "off" },
+  "env": { "builtin": true },
+  "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}", "**/*.{js,jsx,mjs,cjs}"],
+      "rules": {
+        "conf/react-import-first": "error",
+        "conf/react-namespace-import": "error",
+        "conf/destructure-props": "error",
+        "conf/one-component-per-file": "error",
+        "conf/props-type-name": "error",
+        "react/no-array-index-key": "error",
+        "react/jsx-curly-brace-presence": [
+          "error",
+          { "props": "never", "children": "never", "propElementValues": "always" }
+        ],
+        "react/self-closing-comp": ["error", { "component": true, "html": true }],
+        "react/jsx-boolean-value": "error",
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "error",
+        "react/static-components": "error",
+        "react/use-memo": "error",
+        "react/void-use-memo": "error",
+        "react/preserve-manual-memoization": "error",
+        "react/incompatible-library": "error",
+        "react/immutability": "error",
+        "react/globals": "error",
+        "react/refs": "error",
+        "react/set-state-in-effect": "error",
+        "react/error-boundaries": "error",
+        "react/purity": "error",
+        "react/set-state-in-render": "error",
+        "react/unsupported-syntax": "error"
+      },
+      "plugins": ["react"],
+      "jsPlugins": [{ "name": "conf", "specifier": "@conf/config/eslint-plugin" }]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-# `tim/react-import-first`
+# `conf/react-import-first`
 
 Requires `import * as React from "react"` to be the first statement of the file.
 
 - **Enabled by**: the `react` config, as an error
 - **Fixable**: yes, `eslint --fix` moves the import to the top
 - **Options**: none
+- **oxlint**: runs in oxlint through the `conf` JS plugin, fix included
 
 ## Why
 
@@ -28,7 +29,7 @@ The rule has no opinion on files that import React another way (`import React fr
 Incorrect:
 
 ```tsx
-import { Button } from "./Button";
+import { Button } from "@/components/button";
 import * as React from "react";
 ```
 
@@ -47,7 +48,7 @@ Correct:
 ```tsx
 import * as React from "react";
 
-import { Button } from "./Button";
+import { Button } from "@/components/button";
 ```
 
 ```tsx
@@ -56,7 +57,7 @@ import { Button } from "./Button";
 // Comments are fine here.
 import * as React from "react";
 
-import { Button } from "./Button";
+import { Button } from "@/components/button";
 ```
 
 ```ts
@@ -70,9 +71,11 @@ The fixer moves the import statement to just above the first statement of the fi
 
 Comments attached to the React import itself are not moved with it.
 
-## Interaction with import sorters
+## Interaction with import sorting
 
-An import-sorting rule or Prettier plugin that orders `"react"` alphabetically will fight this rule. Configure the sorter to place `react` first, or to leave the first import alone.
+The `base` config sorts imports with `perfectionist/sort-imports`, which puts the `react` value import in a group of its own at the top, with `import type … from "react"` directly below it. The two rules agree, and `eslint --fix` satisfies both.
+
+Any other import sorter, such as an ESLint rule or a Prettier plugin that orders `"react"` alphabetically, would fight this rule. Don't add one.
 
 ## Implementation
 

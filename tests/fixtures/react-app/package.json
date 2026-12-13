@@ -1,19 +1,29 @@
 {
-  "name": "@tim/fixture-react-app",
+  "name": "@conf/fixture-react-app",
   "version": "0.0.0",
   "private": true,
-  "description": "Consumer fixture: integrates @tim/config exactly the way a real project would.",
+  "description": "Consumer fixture: integrates @conf/config exactly the way a real project would.",
   "type": "module",
   "scripts": {
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "lint": "oxlint && eslint .",
+    "typecheck": "tsc --noEmit",
+    "knip": "knip",
+    "depcruise": "depcruise src"
+  },
+  "dependencies": {
+    "react": "^19.3.1"
   },
   "devDependencies": {
-    "@tim/config": "workspace:*",
+    "@conf/config": "workspace:*",
+    "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.14.0",
+    "knip": "^6.55.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.10.0",
-    "react": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   }
 }

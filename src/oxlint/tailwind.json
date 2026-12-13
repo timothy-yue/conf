@@ -1,0 +1,17 @@
+{
+  "plugins": [],
+  "categories": { "correctness": "off" },
+  "env": { "builtin": true },
+  "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}", "**/*.{js,jsx,mjs,cjs}"],
+      "rules": {
+        "better-tailwindcss/no-conflicting-classes": "error",
+        "better-tailwindcss/no-duplicate-classes": "error"
+      },
+      "jsPlugins": [
+        { "name": "better-tailwindcss", "specifier": "eslint-plugin-better-tailwindcss" }
+      ]
+    }
+  ]
+}
